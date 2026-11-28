@@ -1,14 +1,32 @@
-# vault-map
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" width="100%" alt="vault-map: find where you wrote it. Map, search, trace, graph.">
+</picture>
+
+[Quick start](#quick-start) • [What's inside](#what-it-is) • [Search sections](docs/section-search.md) • [Commands](docs/commands.md) • [Support us](https://ko-fi.com/houseofsolance)
+
+[![Tests](https://img.shields.io/github/actions/workflow/status/SolanceLab/vault-map/test.yml?branch=main&label=tests)](https://github.com/SolanceLab/vault-map/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/SolanceLab/vault-map?label=release&color=b5893a)](https://github.com/SolanceLab/vault-map/releases/latest)
+[![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-1c2742)](LICENSE.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-56607c)](#quick-start)
+[![Codex](https://img.shields.io/badge/Codex-plugin-56607c)](#quick-start)
+
+</div>
 
 Made by House of Solance · free for noncommercial use · credit required
 
 vault-map finds where you wrote about something in your notes, in a second, without your AI reading them all.
 
-<div align="center">
+> 🆕 **New in 1.4.2:** section search uses far less memory (about 0.4-0.5 GB instead of 3-6 GB on a vault of 3,098 notes); results are unchanged.
 
-🗺️
+<table>
+<tr>
+<td width="42%"><img src="docs/card.jpg" width="100%" alt="A small hillside town at dusk, drawn like a map: houses with lit windows joined by winding streets, and one gold line tracing a route from one house to a house marked with a gold pin."></td>
+<td>
 
-*Your vault is a town you built note by note. Every note is a house, every heading a room, every tag a neighbourhood, and every link a street from one house to another. After a few years, nobody can hold the whole town in their head.*
+🗺️ *Your vault is a town you built note by note. Every note is a house, every heading a room, every tag a neighbourhood, and every link a street from one house to another. After a few years, nobody can hold the whole town in their head.*
 
 *Now you ask where you wrote about something. Without a map, your AI walks the town knocking on doors, reading every room to find one paragraph, and never learns which streets join which houses.*
 
@@ -16,9 +34,13 @@ vault-map finds where you wrote about something in your notes, in a second, with
 
 *The map is drawn on your computer, from your own links. It never moves a thing in your town and never sends it anywhere.*
 
-</div>
+</td>
+</tr>
+</table>
 
 <p align="center"><img src="docs/how-it-works.svg" width="900" alt="Without vault-map your AI opens note after note. vault-map maps your vault once on your computer: every note's title, headings and tags, and the links between notes. Asked where you wrote about the backup plan, it points to the note, the section and the passage that answers, with the notes linked around it, and the path from one note to another."></p>
+
+**Contents:** [Quick start](#quick-start) · [What it is](#what-it-is) · [Where it fits](#where-it-fits) · [What you need](#what-you-need) · [Settings](#settings) · [Tools](#tools) · [Limits](#limits) · [How it works](#how-it-works) · [Credit and use](#credit-and-use) · [Licence](#licence) · [Support](#support)
 
 ## Quick start
 
@@ -47,7 +69,13 @@ A pure-local index for an Obsidian (or any markdown) vault. Build the map once i
 
 **Zero dependencies, zero AI, and the tool never touches the network.** One Python file, standard library only. Nothing in your vault ever leaves your machine. (Only the plugin's one-time `uvx` fetch of the tool itself uses the internet.) vault-map runs on your own computer.
 
-**Where it fits.** vault-map stands alone: one Python file, no AI, one notes folder. [Antechamber](https://github.com/SolanceLab/antechamber) searches many kinds of saved things at once and can use vault-map as its vault shelf; [Scriptorium](https://github.com/SolanceLab/scriptorium) writes memories from your chats; [work-map](https://github.com/SolanceLab/work-map) maps what you decided, planned and shipped.
+## Where it fits
+
+vault-map stands alone: one Python file, no AI, one notes folder. [Antechamber](https://github.com/SolanceLab/antechamber) searches many kinds of saved things at once and can use vault-map as its vault shelf; [Scriptorium](https://github.com/SolanceLab/scriptorium) writes memories from your chats; [work-map](https://github.com/SolanceLab/work-map) maps what you decided, planned and shipped.
+
+**Fits** a folder of markdown or Obsidian notes that has grown past what you or your AI can hold in mind, and a computer with Python 3.8 or newer.
+
+**Overkill** if your notes are few enough to read in one go, or if they are not markdown files.
 
 ## What you need
 
